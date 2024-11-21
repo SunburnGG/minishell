@@ -1,0 +1,58 @@
+Lexique :
+
+Termes :
+
+	exit status :
+		L'exit status est la valeur de retour d'une commande ou bien d'un signal
+		Elle est affichable en faisant "echo $?" ou bien "$?" directement
+
+Fonctions :
+
+	char *readline(char *prompt) :
+		readline affiche le prompt envoye en parametre
+		attends une entree utilisateur puis la retourne
+
+	pid_t fork(void) :
+		fork permet de creer un processus enfant en copiant la memoire du processus parent
+		Les actions faites dans le processus enfant n'ont aucun impact dans le processus parent
+		Elle retourne alors un pid,
+		ce pid est celui de l'enfant et sera systematiquement 0 (-1 si erreur):
+		Exemple :
+			int		i;
+			pid_t	pid;
+			
+			i = 42;
+			pid = fork()
+			if (pid == 0) // Si le pid est 0, on sait qu'on est dans l'enfant
+			{
+				printf("Child i value is %d\n" i);
+				i = 21;
+				printf("Child i value is %d\n" i);
+			}
+			else // Sinon on est dans le parent
+			{
+				wait(NULL); // wait() dit au parent d'attendre la fin de l'execution de l'enfant
+				printf("Parent i value is %d\n" i);
+			}
+		Ce programme affichera :
+			Child i value is 42
+			Child i value is 21
+			Parent i value is 42
+		
+	execve(char *path, char **args, char **envp) :
+		execve remplace le processus dans lequel il a ete appele
+		afin d'executer la commande qui lui a ete envoye
+		a l'aide de la variable d'environnement "PATH"
+		- path contient le chemin pour executer la commande
+		- args contient la commande et ses options
+		- envp contient toutes les variables d'environnement (sous la forme key=value)
+
+Apres le parsing, on regarde tout d'abord si la commande est un builtin
+
+Si oui :
+	On applique les redirections s'il y en a
+	On execute le builtin
+	On update le exit status
+
+Sinon :
+	On appelle dans un processus enfant la fonction execve

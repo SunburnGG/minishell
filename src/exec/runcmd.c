@@ -14,7 +14,7 @@
 
 static void	handler(int signo)
 {
-	if (signo == SIGINT)
+	if (signo == SIGINT && g_signal != 3)
 	{
 		ft_putchar_fd('\n', 1);
 		exit(130);
