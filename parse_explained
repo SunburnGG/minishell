@@ -1,0 +1,115 @@
+// Creation d'1 noeud par commande  simple a chaque '|' hors quote trouvé ou a la fin de la string
+// Pointeur line start qui se deplace a chaque '|' char +1 pour dup
+// Creation de chaque noeud avec node add back et new node
+bool	build_cmd_table(t_data *data)
+
+// Check si il y'a des expand a faire dans le token
+bool no_expand(char *word, t_data *data)
+
+// crée la liste des valeur de variable a expand et renvoie la leur len
+int make_var_value_lst_and_calculate_len(char *var_name, t_data *data)
+
+// Recupere la len de la valeur des variable $
+int	calc_var_val_brace_len(char *word, t_data *data)
+
+// Recupere la len de la valeur des variable ${}
+int	calc_var_val_nobrace_len(char *word, t_data *data)
+
+// Quand trouve un ${} ou $ hors quote récupere
+// et ajoute a la len total la len de la valeur de la variable via 2 sous fonction
+int calculate_expanded_len(char *word, t_data *data)
+
+// Calcule la taille du char ** args
+static int calculate_cmd_and_args(t_tokens *token)
+
+// Crée le char ** args pour execve via la liste des tokens,
+// si bool redirection = false alors l'ajoue dans le char **
+static char **fill_array(char **args, t_tokens *token)
+
+// fonction pricipale pour créer le char ** args envoyé a execve
+char **create_args_array(t_cmd *table)
+
+// Parcours la cmd pour créer les tokens a partir des espaces hors quote
+// et ignore les $ suivi d'une quote
+bool node_tokenization(t_data *data, t_cmd *table)
+
+// Crée le nouveau token avec les varibles expand (via list des valeur récupérer avant)
+// et le renvoie a la fonction principale
+static char *make_expanded_word(char *word, char *expanded_word, t_data *data)
+
+// no expand  : renvoie le token tel quel
+// calcule de la len du nouveau token avec les expands
+// crée le token avec les expands
+char *expand_management(char *word, t_data *data)
+
+// Récursivité sur les tokens afin d'expand la valeur des variables d'env
+// expand management  		  : fonction pricipale
+// remove unnecessary quotes : enleve les quotes hors quote du token
+bool recursive_handle_expand_token(t_tokens *token, t_data *data)
+
+// Recursivité sur chaque noeud de la table des commandes pour parsing
+// expand has syntax errors		: check les erreurs de syntaxe sur les variable d'env
+// node tokenization				: tokenise la cmd via espace hors quote
+// redir tokenization				: tokenise les précédents token via redirection hors quote
+// recursive hanlde expand token	: recursivité sur les tokens pour expand les variable d'env
+// redirection syntax errors		: check les redirections sans nom de fichier ou d'EOF
+// create redirection lst			: crée la liste des redirections a partir des tokens
+// create args array				: crée le char ** a passer a execve
+bool recursive_handle_command_node(t_data *data, t_cmd *table)
+
+// pipe syntax errors  		: check les erreurs de syntaxe
+//								 pipe en debut de cmd,
+//								 pipe en fin de cmd,
+//								 2 pipe se suivant sans rien entre
+// quote syntax errors 		: check les quotes non fermées
+// build cmd table	 		: construction de la table des cmd
+//								divisant la cmd entiere en cmd simple (+ 1 noeud par pipe)
+// recursive handle cmd node  : recursivité sur chaque noeud de la table des commandes pour parsing
+bool parsing_management(t_data *data)
+
+// Crée la liste des redictions apartir de la liste des tokens
+// Met a jour un bool dans chaque noeud afin de savoir si le token faite partie d'une redirection ou pas
+bool create_redirection_lst(t_tokens *lst, t_redir **redirection_list)
+
+// Crée les token < , << , > ou >>
+// Renvoie NULL en cas de fail malloc
+t_tokens *create_redirection_token(t_tokens *lst, char *str, int *i)
+
+// Crée les tokens contenu des redirections
+// Renvoie NULL en cas de fail malloc
+t_tokens *create_redirection_token_content(t_tokens *lst, char *str, int *i)
+
+// Divise le token en token redirections et contenu des redirections
+// renvoie NULL en cas de fail malloc
+static t_tokens *split_token(char *str)
+
+// Découpage de la fonction principale
+// Si le token a des redirections = decoupe le token avec split et l'ajoute a la nouvelle liste
+// Sinon rajoute l'ancien token a la nouvelle liste
+bool redir_tokenization_step(t_tokens **new_lst, t_tokens **current, t_data *data)
+
+// Fonction decoupé qui crée une nouvelle liste de token
+// en rajoutant les tokens de redirections
+// et leur contenu si le token de base en contient
+bool redir_tokenization(t_tokens **lst, t_cmd *table, t_data *data)
+
+// Initialise le bool et le message d'erreur si probleme de syntaxe trouvé
+static void update_cmd_table(t_cmd *table, t_data *data)
+
+// Check la fermeture de ${ et la syntaxe a l'interieur des {}
+static bool brace_not_closed_or_bad_syntax(char *str)
+
+// Check si il y'a rien entre 2 pipes
+static bool next_node_is_empty(char *str)
+
+// Check les erreurs de syntaxe pour ${}
+bool expand_has_syntax_errors(t_cmd *table, t_data *data)
+
+// Check les erreurs de syntaxe des pipes
+bool pipe_syntax_errors(t_data *data)
+
+// Check les redirections sans fichiers ou EOF pour les heredoc
+int redirection_syntax_errors(t_tokens *token)
+
+// Check si un token contient au moins 1 redirection
+bool have_redirections(char *str, t_data *data)
