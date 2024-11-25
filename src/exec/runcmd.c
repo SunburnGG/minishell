@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-static void	handler(int signo)
+static void	int_handler(int signo)
 {
 	if (signo == SIGINT && g_signal != 3)
 	{
@@ -21,9 +21,19 @@ static void	handler(int signo)
 	}
 }
 
+static void	quit_handler(int signo)
+{
+	if (signo == SIGQUIT && g_signal != 3)
+	{
+		ft_putstr_fd("Quit (core dumped)\n", 2);
+		exit(131);
+	}
+}
+
 void	runcmd(t_data *data)
 {
-	signal(SIGINT, handler);
+	signal(SIGINT, int_handler);
+	signal(SIGQUIT, quit_handler);
 	if (data->cmd->args == NULL)
 		return ;
 	if (!ft_strcmp(data->cmd->args[0], "$?"))

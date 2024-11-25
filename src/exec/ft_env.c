@@ -1,22 +1,34 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   builtins1.c                                        :+:      :+:    :+:   */
+/*   ft_env.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/19 13:19:23 by dkittaya          #+#    #+#             */
-/*   Updated: 2024/11/19 14:07:10 by dkittaya         ###   ########.fr       */
+/*   Updated: 2024/11/25 13:54:20 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+static int	env_error(t_data *data)
+{
+	if (data->cmd->args[1] != NULL)
+	{
+		ft_putstr_fd("minishell: env: Too many arguments.\n", 2);
+		return (1);
+	}
+	return (0);
+}
 
 int	ft_env(t_data *data)
 {
 	t_env	*env;
 	pid_t	pid;
 
+	if (env_error(data) == 1)
+		return (1);
 	env = data->env;
 	pid = fork();
 	if (pid == 0)
@@ -35,7 +47,6 @@ int	ft_env(t_data *data)
 		}
 		exit(0);
 	}
-	else
-		wait(NULL);
+	wait(NULL);
 	return (0);
 }
