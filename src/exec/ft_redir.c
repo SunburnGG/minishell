@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/25 17:01:07 by dkittaya          #+#    #+#             */
-/*   Updated: 2024/11/21 03:12:10 by dkittaya         ###   ########.fr       */
+/*   Updated: 2024/11/25 17:52:58 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,7 @@ static int	ft_redir2(t_redir *redir)
 	}
 	else if (type == HEREDOC)
 	{
+		g_signal = 2;
 		ft_heredoc(file);
 		unlink(".here.tmp");
 		return (2);

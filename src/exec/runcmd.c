@@ -12,28 +12,43 @@
 
 #include "minishell.h"
 
-static void	int_handler(int signo)
+static void	handler(int signo)
 {
-	if (signo == SIGINT && g_signal != 3)
+	if (signo == SIGINT && g_signal == 4)
 	{
 		ft_putchar_fd('\n', 1);
 		exit(130);
 	}
-}
-
-static void	quit_handler(int signo)
-{
-	if (signo == SIGQUIT && g_signal != 3)
+	else if (signo == SIGQUIT && g_signal == 4)
 	{
 		ft_putstr_fd("Quit (core dumped)\n", 2);
 		exit(131);
 	}
 }
 
+static void	here_chsig(t_data *data)
+{
+	t_cmd	*cmd;
+	t_redir	*redir;
+
+	cmd = data->cmd;
+	redir = cmd->redir;
+	while (redir != NULL)
+	{
+		if (redir->type == HEREDOC)
+		{
+			g_signal = 2;
+			return ;
+		}
+		redir = redir->next;
+	}
+}
+
 void	runcmd(t_data *data)
 {
-	signal(SIGINT, int_handler);
-	signal(SIGQUIT, quit_handler);
+	signal(SIGINT, handler);
+	signal(SIGQUIT, handler);
+	here_chsig(data);
 	if (data->cmd->args == NULL)
 		return ;
 	if (!ft_strcmp(data->cmd->args[0], "$?"))

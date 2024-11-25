@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/31 12:01:40 by dkittaya          #+#    #+#             */
-/*   Updated: 2024/11/25 14:23:07 by dkittaya         ###   ########.fr       */
+/*   Updated: 2024/11/25 18:50:40 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,6 @@ void	sig_chstatus(t_data *data)
 		return ;
 	if (g_signal == 1)
 		data->exit_status = 130;
-	else if (g_signal == 2)
-		data->exit_status = 0;
 	g_signal = 0;
 }
 
@@ -46,15 +44,14 @@ static void	handle_signal(int signo)
 {
 	if (signo == SIGINT && g_signal != 3)
 	{
-		if (g_signal != 4)
+		if (g_signal != 4 && g_signal != 4)
 			sigint();
 		g_signal = 1;
 	}
 	else if (signo == SIGQUIT && g_signal != 3)
 	{
-		if (g_signal != 4)
+		if (g_signal != 4 && g_signal != 4)
 			sigquit();
-		g_signal = 2;
 	}
 }
 

@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/01 20:22:27 by dkittaya          #+#    #+#             */
-/*   Updated: 2024/11/19 15:00:22 by dkittaya         ###   ########.fr       */
+/*   Updated: 2024/11/25 19:01:02 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,15 +16,29 @@ extern int	g_signal;
 
 static void	handler(int signo)
 {
-	if (signo == SIGINT)
+	if (signo == SIGINT && g_signal == 2)
 	{
+		ft_putstr_fd("\n", 1);
 		unlink(".here.tmp");
 		exit(130);
 	}
+	else if (signo == SIGQUIT && g_signal == 2)
+	{
+		rl_on_new_line();
+		rl_redisplay();
+		ft_putstr_fd("  \b\b", 1);
+	}
+}
+
+static void	here_signals(void)
+{
+	signal(SIGINT, &handler);
+	signal(SIGQUIT, &handler);
 }
 
 static void	here_eof(char *end)
 {
+	unlink(".here.tmp");
 	ft_putstr_fd("minishell: warning: here-document ", 1);
 	ft_putstr_fd("delimited by end-of-file (wanted \'", 1);
 	ft_putstr_fd(end, 1);
@@ -38,7 +52,7 @@ void	ft_heredoc(char *end)
 	int					fd;
 	int					flag;
 
-	signal(SIGINT, &handler);
+	here_signals();
 	fd = open(".here.tmp", O_RDWR | O_CREAT | O_APPEND, 0777);
 	if (fd == -1)
 		exit(1);
