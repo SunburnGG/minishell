@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/26 17:13:20 by dkittaya          #+#    #+#             */
-/*   Updated: 2024/11/21 03:13:27 by dkittaya         ###   ########.fr       */
+/*   Updated: 2024/11/26 13:18:57 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,8 @@ static void	ft_pipex3(t_data *data, t_cmd *cmd, t_pipex *pipex, int id)
 	int		flag;
 
 	pid = fork();
+	if (pid == -1)
+		return (ft_putstr_fd("minishell: fork: Error\n", 2));
 	if (pid == 0)
 	{
 		flag = ft_redir(cmd);

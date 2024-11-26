@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 15:17:35 by dkittaya          #+#    #+#             */
-/*   Updated: 2024/11/19 15:39:57 by dkittaya         ###   ########.fr       */
+/*   Updated: 2024/11/26 13:14:25 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,6 +90,11 @@ void	exp_env(t_data *data)
 	pid_t	pid;
 
 	pid = fork();
+	if (pid == -1)
+	{
+		ft_putstr_fd("minishell: fork: Error\n", 2);
+		return ;
+	}
 	if (pid == 0)
 	{
 		ft_redir(data->cmd);

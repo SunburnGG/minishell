@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/13 17:53:25 by max               #+#    #+#             */
-/*   Updated: 2024/11/21 03:18:58 by dkittaya         ###   ########.fr       */
+/*   Updated: 2024/11/26 13:14:54 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,11 @@ static void	execution(t_data *data)
 	else
 		g_signal = 4;
 	pid = fork();
+	if (pid == -1)
+	{
+		ft_putstr_fd("minishell: fork: Error\n", 2);
+		return ;
+	}
 	if (pid == 0)
 		runcmd(data);
 	else

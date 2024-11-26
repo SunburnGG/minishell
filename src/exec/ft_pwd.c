@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 14:06:28 by dkittaya          #+#    #+#             */
-/*   Updated: 2024/11/21 00:57:48 by dkittaya         ###   ########.fr       */
+/*   Updated: 2024/11/26 13:14:39 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,11 @@ int	ft_pwd(t_data *data)
 	char	path[PATH_MAX];
 
 	pid = fork();
+	if (pid == -1)
+	{
+		ft_putstr_fd("minishell: fork: Error\n", 2);
+		return (1);
+	}
 	if (pid == 0)
 	{
 		ft_redir(data->cmd);
